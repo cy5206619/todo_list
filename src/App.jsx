@@ -15,7 +15,7 @@ const starterTasks = [
     title: '整理本周工作计划',
     note: '梳理重要事项，安排好时间',
     date: todayString(),
-    time: '09:30',
+    time: '09:30', 
     category: '工作',
     priority: '高',
     completed: false,
