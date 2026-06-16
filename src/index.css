@@ -330,6 +330,7 @@ button {
 }
 
 .summary-card {
+  position: relative;
   min-height: 145px;
   display: flex;
   align-items: center;
@@ -337,32 +338,73 @@ button {
   padding: 26px 30px;
   margin-bottom: 34px;
   overflow: hidden;
-  color: #f9f6ef;
+  color: #e8fbff;
   background:
-    radial-gradient(circle at 86% 18%, rgba(255,255,255,.09) 0 80px, transparent 81px),
-    radial-gradient(circle at 86% 18%, transparent 0 96px, rgba(255,255,255,.06) 97px 98px, transparent 99px),
-    #313832;
-  border-radius: 15px;
-  box-shadow: 0 13px 32px rgba(35, 40, 36, 0.12);
+    linear-gradient(115deg, rgba(0, 245, 255, 0.15) 0 1px, transparent 1px 18px),
+    radial-gradient(circle at 84% 45%, rgba(255, 45, 149, 0.22) 0 58px, transparent 59px),
+    radial-gradient(circle at 82% 48%, transparent 0 78px, rgba(0, 245, 255, 0.24) 79px 81px, transparent 82px),
+    linear-gradient(135deg, #091525 0%, #102840 48%, #180d2f 100%);
+  border: 1px solid rgba(0, 245, 255, 0.68);
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(255, 45, 149, 0.18) inset,
+    0 0 22px rgba(0, 245, 255, 0.2),
+    0 18px 36px rgba(8, 14, 33, 0.22);
+}
+
+.summary-card::before,
+.summary-card::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.summary-card::before {
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.18), transparent),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 5px);
+  mix-blend-mode: screen;
+  opacity: 0.62;
+}
+
+.summary-card::after {
+  top: 18px;
+  right: 24px;
+  width: 145px;
+  height: 92px;
+  border: 1px solid rgba(0, 245, 255, 0.24);
+  border-left: 0;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.08));
+}
+
+.summary-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .summary-label {
   display: block;
   margin-bottom: 9px;
-  color: #b9c2bb;
+  color: #54f7ff;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.15em;
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.62);
 }
 
 .summary-card strong {
   font-family: 'Noto Serif SC', serif;
   font-size: 22px;
+  text-shadow:
+    0 0 12px rgba(0, 245, 255, 0.55),
+    2px 0 0 rgba(255, 45, 149, 0.32);
 }
 
 .summary-card p {
   margin: 8px 0 0;
-  color: #abb4ad;
+  color: #a8c9d7;
   font-size: 12px;
 }
 
@@ -374,18 +416,26 @@ button {
   align-items: center;
   justify-content: center;
   margin-right: 12px;
-  background: radial-gradient(closest-side, #313832 79%, transparent 80% 99%), conic-gradient(#db7b53 var(--progress), #515a53 0);
+  background:
+    radial-gradient(closest-side, #0c1830 69%, transparent 70% 100%),
+    conic-gradient(#ff2d95 var(--progress), rgba(0, 245, 255, 0.22) 0);
+  border: 1px solid rgba(0, 245, 255, 0.32);
   border-radius: 50%;
+  box-shadow:
+    0 0 18px rgba(255, 45, 149, 0.35),
+    0 0 26px rgba(0, 245, 255, 0.18) inset;
 }
 
 .progress-ring span {
   font-family: 'Noto Serif SC', serif;
   font-size: 20px;
   font-weight: 700;
+  color: #e9fbff;
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.68);
 }
 
 .progress-ring small {
-  color: #aeb8b0;
+  color: #89dce6;
   font-size: 8px;
 }
 
